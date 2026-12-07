@@ -1,0 +1,25 @@
+﻿@model WebApplication1.Models.QrCodeModel
+
+
+@{
+    Layout = null;
+}
+
+@using (Html.BeginForm())
+{
+    @Html.Label("QRCodeText")
+    @Html.TextAreaFor(a => a.QRCodeText)
+    <br />
+    <br />
+
+    <input type="submit" value="Create" class="btn btn-default" />
+
+    @*Image display code*@
+    if (!string.IsNullOrEmpty(Model.QRImageUrl))
+    {
+        <div>
+            <img height="250" width="250" src="@Model.QRImageUrl" />
+        </div>
+    }
+
+}
